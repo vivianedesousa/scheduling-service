@@ -1,0 +1,701 @@
+
+{
+  "info": {
+    "_postman_id": "a65b727d-0131-4b5b-8df9-3a23a8a56c1c",
+    "name": "Hospital System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50587301",
+    "_collection_link": "https://go.postman.co/collection/50587301-a65b727d-0131-4b5b-8df9-3a23a8a56c1c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "scheduling-service",
+      "item": [
+        {
+          "name": "Nurse",
+          "item": [
+            {
+              "name": "Registra uma nova consulta médica no sistema hospitalar.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "nurse",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "\n{\n  \"scheduledAt\": \"2026-07-10T17:30\",\n  \"description\": \"cardiology routine check-up\",\n  \"patientName\": \"Viviane\",\n  \"professionalName\": \"Dr.Rosalba\",\n  \"professionalSpecialty\": \"Cardiology\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/register",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Busca uma consulta médica pelo ID informado.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "nurse",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/history/29",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "history",
+                    "29"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Retorna o histórico de consultas médicas cadastradas no sistema.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "nurse",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/history",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "history"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Doctor",
+          "item": [
+            {
+              "name": "Busca uma consulta médica pelo ID informado.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "doctor",
+                      "type": "string"
+                    },
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/history/4",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "history",
+                    "4"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Retorna o histórico de consultas médicas cadastradas no sistema.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "doctor",
+                      "type": "string"
+                    },
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/history",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "history"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Atualiza os dados de uma consulta médica pelo identificador informado.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "doctor",
+                      "type": "string"
+                    },
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "\n{\n  \"scheduledAt\": \"2026-08-10T18:30\",\n  \"description\": \"scheduled cardiology routine check-up\",\n  \"patientName\": \"Viviane\",\n  \"professionalName\": \"Dr.Rosalba\",\n  \"professionalSpecialty\": \"Cardiology\"\n}  ",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/28/update",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "28",
+                    "update"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cancela uma consulta médica pelo ID informado.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "doctor",
+                      "type": "string"
+                    },
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"cancelled cardiology routine check-up\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/4/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "4",
+                    "cancel"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Finaliza uma consulta médica pelo ID informado.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "username",
+                      "value": "doctor",
+                      "type": "string"
+                    },
+                    {
+                      "key": "password",
+                      "value": "123",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n \n  \"description\": \"The cardiology routine check-up appointment was completed successfully.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/28/complete",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "28",
+                    "complete"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "New Request",
+              "request": {
+                "method": "GET",
+                "header": []
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Patient",
+          "item": [
+            {
+              "name": "Busca sua consulta agendada pelo identificador informado.",
+              "request": {
+                "method": "GET",
+                "header": []
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Admin",
+          "item": [
+            {
+              "name": "Busca uma consulta médica pelo ID informado.",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "4567",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "admin",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/history/28",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "history",
+                    "28"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Retorna o histórico de consultas médicas cadastradas no sistema.",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "4567",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "admin",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/history",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "history"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Registra uma nova consulta médica no sistema hospitalar.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "4567",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "admin",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"scheduledAt\": \"2026-09-15T14:00\",\n  \"description\": \"scheduled gynecological ultrasound consultation\",\n  \"patientName\": \"Viviane\",\n  \"professionalName\": \"Dr.Amanda\",\n  \"professionalSpecialty\": \"Gynecology\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/register",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Atualiza os dados de uma consulta médica pelo identificador informado.",
+              "request": {
+                "auth": {
+                  "type": "basic",
+                  "basic": [
+                    {
+                      "key": "password",
+                      "value": "4567",
+                      "type": "string"
+                    },
+                    {
+                      "key": "username",
+                      "value": "admin",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": " {\n \"scheduledAt\": \"2026-09-15T15:00\",\n  \"description\": \"rescheduled gynecological ultrasound consultation\"\n }\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/v1/api/appointments/30/update",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "v1",
+                    "api",
+                    "appointments",
+                    "30",
+                    "update"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Kafka Events",
+          "item": [
+            {
+              "name": "Appointment Created Event",
+              "item": [
+                {
+                  "name": "appointment-created-topic",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "password",
+                          "value": "123",
+                          "type": "string"
+                        },
+                        {
+                          "key": "username",
+                          "value": "nurse",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "Topic: appointment-created-topic\nConsumer: AppointmentCreatedConsumer\nConsumer Group: notification-service-group-v1\nEvent:\nAppointment scheduled successfully.\n\nPatient: Viviane\nDoctor: Dr.Rosalba\nSpecialty: Cardiology\nDate: 10/07/2026 17:30\nDescription: cardiology routine check-up",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "Kafka Consumer Log\nappointment-created-topic\n",
+                      "host": [
+                        "Kafka Consumer Log\nappointment-created-topic\n"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "appointment-finalized-topic",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "password",
+                          "value": "123",
+                          "type": "string"
+                        },
+                        {
+                          "key": "username",
+                          "value": "nurse",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "Topic: appointment-finalized-topic\n\nConsumer: AppointmentFinalizedConsumer\n\nConsumer Group: notification-service-group-v1\n\nEvent:\nAppointment finalized successfully.\n\nDescription:\nThe cardiology routine check-up was completed successfully.\n\nThank you for choosing our hospital services.",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "appointment-finalized-topic",
+                      "host": [
+                        "appointment-finalized-topic"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "appointment-cancelled-topic",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "doctor",
+                          "type": "string"
+                        },
+                        {
+                          "key": "password",
+                          "value": "123",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PATCH",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "Topic: appointment-cancelled-topic\nConsumer: AppointmentCancelledConsumer\nConsumer Group: notification-service-group-v1\nEvent: \nAppointment cancelled.\nScheduled date: 10/08/2027 18:00\nDescription: cancelled cardiology routine check-up",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "appointment-cancelled-topic\n",
+                      "host": [
+                        "appointment-cancelled-topic\n"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
